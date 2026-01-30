@@ -1,0 +1,32 @@
+<div class="my-container">
+    <h1>User Form</h1>
+    <div class="parent parent1 row">
+        <div class="child1 col-2">User 1</div>
+        <div class="child2 col-5"><input type="text" class="form-control" placeholder="firstname"></div>
+        <div class="child3 col-5"><input type="text" class="form-control" placeholder="lastname"></div>
+    </div>
+    <div class="parent parent2 row">
+        <div class="child1 col-2">User 2</div>
+        <div class="child2 col-5"><input type="text" class="form-control" placeholder="firstname"></div>
+        <div class="child3 col-5"><input type="text" class="form-control" placeholder="lastname"></div>
+    </div>
+    <div class="parent parent3 row">
+        <div class="child1 col-2">User 3</div>
+        <div class="child2 col-5"><input type="text" class="form-control" placeholder="firstname"></div>
+        <div class="child3 col-5"><input type="text" class="form-control" placeholder="lastname"></div>
+    </div>
+    <div class="parent parent4 row">
+        <div class="child1 col-2">User 4</div>
+        <div class="child2 col-5"><input type="text" class="form-control" placeholder="firstname"></div>
+        <div class="child3 col-5"><input type="text" class="form-control" placeholder="lastname"></div>
+    </div>
+    <div class="parent parent5 row">
+        <div class="child1 col-2">User 5</div>
+        <div class="child2 col-5"><input type="text" class="form-control" placeholder="firstname"></div>
+        <div class="child3 col-5"><input type="text" class="form-control" placeholder="lastname"></div>
+    </div>
+    <button type="button" class="btn btn-primary mt-3" style="width: 25%; cursor: pointer;"
+        (click)="captureScreenshot()" [disabled]="isCapturing">
+        {{ isCapturing ? 'Capturing...' : 'Capture' }}
+    </button>
+</div>
