@@ -41,6 +41,7 @@ export class HomeComponent implements OnInit {
       next: (response) => {
         if (response.success) {
           console.log('Screenshot captured successfully!');
+          alert('screenshot captured successfully!');
         }
         this.isCapturing = false;
       },
@@ -67,8 +68,19 @@ export class HomeComponent implements OnInit {
   }
 
   private extractCssContent(): string {
-    // Return ALL your custom CSS from home.component.scss
-    // This should match EXACTLY what's in your .scss file
-    return ``;
+    const stylesheets = Array.from(document.styleSheets);
+    let css = '';
+
+    stylesheets.forEach((sheet) => {
+      try {
+        if (sheet.href) return; // skip Bootstrap CDN — backend loads that
+        const rules = Array.from(sheet.cssRules);
+        rules.forEach((rule) => {
+          css += rule.cssText + '\n';
+        });
+      } catch (e) { }
+    });
+
+    return css;
   }
 }
